@@ -1,0 +1,38 @@
+module and_gate_tb;
+
+reg A;
+reg B;
+wire Y;
+
+and_gate dut (
+    .A(A),
+    .B(B),
+    .Y(Y)
+);
+
+initial begin
+
+    $dumpfile("and_gate.vcd");
+    $dumpvars(0, and_gate_tb);
+
+    $monitor("time = %0t A = %b B = %b Y = %b", $time, A, B, Y);
+
+    A = 0;
+    B = 0;
+
+    #10;
+    A = 0;
+    B = 1;
+
+    #10;
+    A = 1;
+    B = 0;
+
+    #10;
+    A = 1;
+    B = 1;
+    $finish;
+
+end 
+
+endmodule

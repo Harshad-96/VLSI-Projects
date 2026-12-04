@@ -1,0 +1,106 @@
+#! /usr/bin/vvp
+:ivl_version "12.0 (stable)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision + 0;
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/system.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/vhdl_sys.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/vhdl_textio.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/v2005_math.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/va_math.vpi";
+S_0x577be99fc0b0 .scope module, "full_adder_tb" "full_adder_tb" 2 1;
+ .timescale 0 0;
+v0x577be9a14250_0 .var "A", 0 0;
+v0x577be9a14310_0 .var "B", 0 0;
+v0x577be9a143e0_0 .var "C", 0 0;
+v0x577be9a144e0_0 .net "carry", 0 0, L_0x577be9a14b00;  1 drivers
+v0x577be9a145b0_0 .net "sum", 0 0, L_0x577be9a14790;  1 drivers
+S_0x577be99fc240 .scope module, "dut" "full_adder" 2 9, 3 1 0, S_0x577be99fc0b0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "A";
+    .port_info 1 /INPUT 1 "B";
+    .port_info 2 /INPUT 1 "C";
+    .port_info 3 /OUTPUT 1 "sum";
+    .port_info 4 /OUTPUT 1 "carry";
+L_0x577be9a14650 .functor XOR 1, v0x577be9a14250_0, v0x577be9a14310_0, C4<0>, C4<0>;
+L_0x577be9a14790 .functor XOR 1, L_0x577be9a14650, v0x577be9a143e0_0, C4<0>, C4<0>;
+L_0x577be9a148f0 .functor AND 1, v0x577be9a14250_0, v0x577be9a14310_0, C4<1>, C4<1>;
+L_0x577be9a14960 .functor XOR 1, v0x577be9a14250_0, v0x577be9a14310_0, C4<0>, C4<0>;
+L_0x577be9a14a90 .functor AND 1, v0x577be9a143e0_0, L_0x577be9a14960, C4<1>, C4<1>;
+L_0x577be9a14b00 .functor OR 1, L_0x577be9a148f0, L_0x577be9a14a90, C4<0>, C4<0>;
+v0x577be99ed7b0_0 .net "A", 0 0, v0x577be9a14250_0;  1 drivers
+v0x577be9a13b00_0 .net "B", 0 0, v0x577be9a14310_0;  1 drivers
+v0x577be9a13bc0_0 .net "C", 0 0, v0x577be9a143e0_0;  1 drivers
+v0x577be9a13c60_0 .net *"_ivl_0", 0 0, L_0x577be9a14650;  1 drivers
+v0x577be9a13d40_0 .net *"_ivl_4", 0 0, L_0x577be9a148f0;  1 drivers
+v0x577be9a13e70_0 .net *"_ivl_6", 0 0, L_0x577be9a14960;  1 drivers
+v0x577be9a13f50_0 .net *"_ivl_8", 0 0, L_0x577be9a14a90;  1 drivers
+v0x577be9a14030_0 .net "carry", 0 0, L_0x577be9a14b00;  alias, 1 drivers
+v0x577be9a140f0_0 .net "sum", 0 0, L_0x577be9a14790;  alias, 1 drivers
+    .scope S_0x577be99fc0b0;
+T_0 ;
+    %vpi_call 2 19 "$dumpfile", "full_adder.vcd" {0 0 0};
+    %vpi_call 2 20 "$dumpvars", 32'sb00000000000000000000000000000000, S_0x577be99fc0b0 {0 0 0};
+    %vpi_call 2 22 "$monitor", "time = %0t, A = %b, B = %b, C = %b, SUM = %b, CARRY = %b", $time, v0x577be9a14250_0, v0x577be9a14310_0, v0x577be9a143e0_0, v0x577be9a145b0_0, v0x577be9a144e0_0 {0 0 0};
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x577be9a14250_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x577be9a14310_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x577be9a143e0_0, 0, 1;
+    %delay 10, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x577be9a14250_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x577be9a14310_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x577be9a143e0_0, 0, 1;
+    %delay 10, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x577be9a14250_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x577be9a14310_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x577be9a143e0_0, 0, 1;
+    %delay 10, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x577be9a14250_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x577be9a14310_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x577be9a143e0_0, 0, 1;
+    %delay 10, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x577be9a14250_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x577be9a14310_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x577be9a143e0_0, 0, 1;
+    %delay 10, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x577be9a14250_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x577be9a14310_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x577be9a143e0_0, 0, 1;
+    %delay 10, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x577be9a14250_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x577be9a14310_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x577be9a143e0_0, 0, 1;
+    %delay 10, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x577be9a14250_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x577be9a14310_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x577be9a143e0_0, 0, 1;
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "full_adder_tb.v";
+    "full_adder.v";
