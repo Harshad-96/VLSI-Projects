@@ -1,4 +1,4 @@
-full_adder_stuctural(
+module full_adder_structural(
     input A,
     input B,
     input cin,
@@ -29,3 +29,5 @@ or_gate OR(
     .c2(c2),
     .Y(cout)
 );
+
+endmodule
