@@ -1,0 +1,52 @@
+$date
+	Sat Dec  5 06:14:11 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1s
+$end
+$scope module comparator_tb $end
+$var wire 1 ! L $end
+$var wire 1 " G $end
+$var wire 1 # E $end
+$var reg 4 $ A [3:0] $end
+$var reg 4 % B [3:0] $end
+$scope module dut $end
+$var wire 4 & A [3:0] $end
+$var wire 4 ' B [3:0] $end
+$var wire 1 ! L $end
+$var wire 1 " G $end
+$var wire 1 # E $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+b101 '
+b1010 &
+b101 %
+b1010 $
+0#
+1"
+0!
+$end
+#10
+0"
+1#
+b110 %
+b110 '
+b110 $
+b110 &
+#20
+b1010 %
+b1010 '
+0#
+1!
+b101 $
+b101 &
+#30

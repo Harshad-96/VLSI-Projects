@@ -1,0 +1,60 @@
+#! /usr/bin/vvp
+:ivl_version "12.0 (stable)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision + 0;
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/system.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/vhdl_sys.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/vhdl_textio.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/v2005_math.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/va_math.vpi";
+S_0x6263e87df2c0 .scope module, "comparator_tb" "comparator_tb" 2 1;
+ .timescale 0 0;
+v0x6263e87f3210_0 .var "A", 3 0;
+v0x6263e87f32f0_0 .var "B", 3 0;
+v0x6263e87f3390_0 .net "E", 0 0, L_0x6263e87f37e0;  1 drivers
+v0x6263e87f3490_0 .net "G", 0 0, L_0x6263e87f3650;  1 drivers
+v0x6263e87f3560_0 .net "L", 0 0, L_0x6263e87f38d0;  1 drivers
+S_0x6263e87df450 .scope module, "dut" "comparator" 2 6, 3 1 0, S_0x6263e87df2c0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 4 "A";
+    .port_info 1 /INPUT 4 "B";
+    .port_info 2 /OUTPUT 1 "G";
+    .port_info 3 /OUTPUT 1 "E";
+    .port_info 4 /OUTPUT 1 "L";
+v0x6263e87cea80_0 .net "A", 3 0, v0x6263e87f3210_0;  1 drivers
+v0x6263e87f2e20_0 .net "B", 3 0, v0x6263e87f32f0_0;  1 drivers
+v0x6263e87f2f00_0 .net "E", 0 0, L_0x6263e87f37e0;  alias, 1 drivers
+v0x6263e87f2fa0_0 .net "G", 0 0, L_0x6263e87f3650;  alias, 1 drivers
+v0x6263e87f3060_0 .net "L", 0 0, L_0x6263e87f38d0;  alias, 1 drivers
+L_0x6263e87f3650 .cmp/gt 4, v0x6263e87f3210_0, v0x6263e87f32f0_0;
+L_0x6263e87f37e0 .cmp/eq 4, v0x6263e87f3210_0, v0x6263e87f32f0_0;
+L_0x6263e87f38d0 .cmp/gt 4, v0x6263e87f32f0_0, v0x6263e87f3210_0;
+    .scope S_0x6263e87df2c0;
+T_0 ;
+    %vpi_call 2 16 "$dumpfile", "comparator.vcd" {0 0 0};
+    %vpi_call 2 17 "$dumpvars", 32'sb00000000000000000000000000000000, S_0x6263e87df2c0 {0 0 0};
+    %vpi_call 2 19 "$monitor", "time = %0t, A = %b, B = %b, G = %b, E = %b, L = %b", $time, v0x6263e87f3210_0, v0x6263e87f32f0_0, v0x6263e87f3490_0, v0x6263e87f3390_0, v0x6263e87f3560_0 {0 0 0};
+    %pushi/vec4 10, 0, 4;
+    %store/vec4 v0x6263e87f3210_0, 0, 4;
+    %pushi/vec4 5, 0, 4;
+    %store/vec4 v0x6263e87f32f0_0, 0, 4;
+    %delay 10, 0;
+    %pushi/vec4 6, 0, 4;
+    %store/vec4 v0x6263e87f3210_0, 0, 4;
+    %pushi/vec4 6, 0, 4;
+    %store/vec4 v0x6263e87f32f0_0, 0, 4;
+    %delay 10, 0;
+    %pushi/vec4 5, 0, 4;
+    %store/vec4 v0x6263e87f3210_0, 0, 4;
+    %pushi/vec4 10, 0, 4;
+    %store/vec4 v0x6263e87f32f0_0, 0, 4;
+    %delay 10, 0;
+    %vpi_call 2 30 "$finish" {0 0 0};
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "comparator_tb.v";
+    "comparator.v";
