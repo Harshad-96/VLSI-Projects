@@ -1,0 +1,44 @@
+$date
+	Sat Dec  5 13:11:03 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1s
+$end
+$scope module pencoder_tb $end
+$var wire 2 ! Y [1:0] $end
+$var reg 4 " D [3:0] $end
+$scope module dut $end
+$var wire 4 # D [3:0] $end
+$var reg 2 $ Y [1:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+b11 $
+b1111 #
+b1111 "
+b11 !
+$end
+#10
+b1 !
+b1 $
+b10 "
+b10 #
+#20
+b10 !
+b10 $
+b100 "
+b100 #
+#30
+b10 !
+b10 $
+b110 "
+b110 #
+#40
